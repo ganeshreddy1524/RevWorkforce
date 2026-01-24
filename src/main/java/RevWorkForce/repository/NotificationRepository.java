@@ -39,4 +39,15 @@ public class NotificationRepository {
             ps.executeUpdate();
         } catch (Exception e) { e.printStackTrace(); }
     }
+    public void addNotification(String empId, String message) {
+        String sql = "INSERT INTO notifications (emp_id, message) VALUES (?,?)";
+        try (Connection conn = DBUtil.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, empId);
+            ps.setString(2, message);
+            ps.executeUpdate();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }
